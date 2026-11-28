@@ -1,6 +1,6 @@
 #!/bin/sh
 # Freedoom Zero launcher wrapper.
-# Seeds a first-run config tuned for the CardputerZero, then hands over to the engine.
+# Seeds a config tuned for the CardputerZero, then hands over to the engine.
 set -eu
 
 APPDIR=/usr/share/0freedoom
@@ -8,21 +8,50 @@ CFGDIR="${XDG_DATA_HOME:-$HOME/.local/share}/0freedoom"
 IWAD="$APPDIR/freedoom1.wad"
 
 mkdir -p "$CFGDIR/savegames" "$CFGDIR/screenshots"
-for f in default.cfg crispy-doom.cfg; do
-    [ -f "$CFGDIR/$f" ] || cp "$APPDIR/$f" "$CFGDIR/$f"
-done
+
+# Seed the config on first run, and on upgrade add any settings a newer
+# version introduced. Only keys missing from the player's file are appended,
+# so their own changes (screen size, volume, rebinds) are never overwritten.
+#
+# Copying only when the file is absent is not enough: an upgraded install then
+# keeps running on the old config and never learns the new keys. That is
+# exactly how key_menu_help stayed unbound through 0.3.0, which looked like a
+# broken help screen but was a missing config migration.
+merge_config() {
+    shipped=$1
+    live=$2
+    if [ ! -f "$live" ]; then
+        cp "$shipped" "$live"
+        return
+    fi
+    if [ -s "$live" ] && [ "$(tail -c1 "$live" | wc -l)" -eq 0 ]; then
+        printf '\n' >> "$live"   # don't glue onto an unterminated last line
+    fi
+    while IFS= read -r line; do
+        case $line in '' | '#'*) continue ;; esac
+        key=${line%% *}
+        if ! grep -q "^${key}[[:space:]]" "$live"; then
+            printf '%s\n' "$line" >> "$live"
+        fi
+    done < "$shipped"
+}
+
+merge_config "$APPDIR/default.cfg"     "$CFGDIR/default.cfg"
+merge_config "$APPDIR/crispy-doom.cfg" "$CFGDIR/crispy-doom.cfg"
+
+# Screenshots (K) are written to the working directory.
+cd "$CFGDIR/screenshots"
 
 # The launcher hands us the panel; render straight to it, no X or Wayland.
 export SDL_VIDEODRIVER=KMSDRM
 
-# V_ScreenShot() writes a bare "DOOM%04i.png" into the working directory, so
-# the screenshot key only works if we start somewhere writable.
-cd "$CFGDIR/screenshots"
-
 # Crispy Doom has no -configdir (that is a Chocolate Doom option): each file is
 # named explicitly, or our settings are silently ignored.
+# 0freedoom-help.wad overrides HELP1/HELP2 with our own control and licence
+# screens, and adds a "press H for controls" line to the title.
 exec /usr/share/APPLaunch/bin/0freedoom-engine \
     -iwad "$IWAD" \
+    -file "$APPDIR/0freedoom-help.wad" \
     -config "$CFGDIR/default.cfg" \
     -extraconfig "$CFGDIR/crispy-doom.cfg" \
     -savedir "$CFGDIR/savegames/" \

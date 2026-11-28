@@ -48,7 +48,7 @@ EXTENDED = {
     "key_menu_up": "F", "key_menu_down": "X",
     "key_menu_left": "Z", "key_menu_right": "C",
     "key_menu_forward": "ENTER", "key_menu_confirm": "Y", "key_menu_abort": "N",
-    "key_menu_screenshot": "K",
+    "key_menu_screenshot": "K", "key_menu_help": "H",
     "key_map_toggle": "TAB", "key_pause": "P",
     "key_weapon1": "1", "key_weapon2": "2", "key_weapon3": "3",
     "key_weapon4": "4", "key_weapon5": "5", "key_weapon6": "6",
