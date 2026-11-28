@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Freedoom Zero
+Exec=/usr/share/APPLaunch/bin/0freedoom
+Terminal=false
+Icon=share/images/0freedoom.png
+Type=Application

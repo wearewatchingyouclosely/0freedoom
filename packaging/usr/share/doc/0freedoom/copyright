@@ -1,0 +1,26 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Freedoom Zero
+
+Files: usr/share/APPLaunch/bin/0freedoom-engine
+Copyright: 1993-1996 id Software, Inc.
+           2005-2024 Simon Howard and the Chocolate Doom authors
+           2014-2024 Fabian Greffrath and the Crispy Doom authors
+License: GPL-2.0-or-later
+ Crispy Doom, a source port of id Software's Doom, released by id under the
+ GNU General Public License in 1999.
+ On Debian systems the full text is at /usr/share/common-licenses/GPL-2.
+ Built from the crispy-doom-7.2 release tag; see tools/build_engine.sh.
+ Source: https://github.com/fabiangreffrath/crispy-doom
+
+Files: usr/share/0freedoom/freedoom1.wad usr/share/0freedoom/freedoom2.wad
+       usr/share/APPLaunch/share/images/0freedoom.png
+Copyright: 2001-2024 Contributors to the Freedoom project
+License: BSD-3-Clause
+ Full text in usr/share/0freedoom/COPYING.freedoom.txt, contributor list in
+ CREDITS.freedoom.txt. The icon is cropped from the Freedoom Phase 1 title
+ screen. No id Software game data is included or required.
+ Source: https://github.com/freedoom/freedoom
+
+Files: usr/share/APPLaunch/bin/0freedoom usr/share/0freedoom/*.cfg
+Copyright: 2026 WAWYC
+License: MIT

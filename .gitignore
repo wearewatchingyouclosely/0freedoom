@@ -1,0 +1,14 @@
+# Build and packaging artefacts
+*.deb
+packaging/usr/share/0freedoom/*.wad
+!packaging/usr/share/0freedoom/0freedoom-help.wad
+packaging/usr/share/APPLaunch/bin/0freedoom-engine
+build/
+enginebuild/
+sysroot/
+buildenv/
+__pycache__/
+
+# Local dev notebook, not published
+NOTES.md
+*.bak

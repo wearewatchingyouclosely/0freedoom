@@ -1,0 +1,18 @@
+Package: 0freedoom
+Version: 0.1.6
+Section: games
+Priority: optional
+Architecture: arm64
+Maintainer: WAWYC <236709630+wearewatchingyouclosely@users.noreply.github.com>
+Depends: libc6 (>= 2.34), zlib1g (>= 1:1.1.4), libpng16-16t64 (>= 1.6.2), libsamplerate0 (>= 0.1.7), libfluidsynth3 (>= 2.0.5), libsdl2-2.0-0 (>= 2.0.18), libsdl2-mixer-2.0-0 (>= 2.6.0), libsdl2-net-2.0-0 (>= 2.0.1)
+Description: Freedoom Zero - a complete free-to-play Doom for the CardputerZero
+ Sixty-eight levels of classic Doom-engine action, playable the moment it
+ installs. Nothing to supply, no game files to hunt down: Freedoom's own
+ freely licensed levels, monsters, weapons and music ship with the app.
+ .
+ Runs natively on the 320x170 panel through KMSDRM with widescreen rendering
+ matched to the screen, sound and music through the built-in speaker, and
+ controls mapped for the 46-key keyboard.
+ .
+ Engine: Crispy Doom 7.2.0 (GPL-2.0-or-later). Game data: Freedoom 0.13.0
+ (BSD-3-Clause).

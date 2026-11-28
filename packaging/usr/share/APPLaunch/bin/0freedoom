@@ -1,0 +1,29 @@
+#!/bin/sh
+# Freedoom Zero launcher wrapper.
+# Seeds a first-run config tuned for the CardputerZero, then hands over to the engine.
+set -eu
+
+APPDIR=/usr/share/0freedoom
+CFGDIR="${XDG_DATA_HOME:-$HOME/.local/share}/0freedoom"
+IWAD="$APPDIR/freedoom1.wad"
+
+mkdir -p "$CFGDIR/savegames" "$CFGDIR/screenshots"
+for f in default.cfg crispy-doom.cfg; do
+    [ -f "$CFGDIR/$f" ] || cp "$APPDIR/$f" "$CFGDIR/$f"
+done
+
+# The launcher hands us the panel; render straight to it, no X or Wayland.
+export SDL_VIDEODRIVER=KMSDRM
+
+# V_ScreenShot() writes a bare "DOOM%04i.png" into the working directory, so
+# the screenshot key only works if we start somewhere writable.
+cd "$CFGDIR/screenshots"
+
+# Crispy Doom has no -configdir (that is a Chocolate Doom option): each file is
+# named explicitly, or our settings are silently ignored.
+exec /usr/share/APPLaunch/bin/0freedoom-engine \
+    -iwad "$IWAD" \
+    -config "$CFGDIR/default.cfg" \
+    -extraconfig "$CFGDIR/crispy-doom.cfg" \
+    -savedir "$CFGDIR/savegames/" \
+    "$@"
